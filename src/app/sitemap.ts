@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/libros/responsabilidad-antes-del-exito`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/conferencias`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/academia`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tienda`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/prensa`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
     { url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/contacto`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

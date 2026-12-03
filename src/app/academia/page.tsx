@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { MASTERCLASS_DATE } from "@/lib/academia";
+import { MASTERCLASS_DATE, MASTERCLASS_TIME } from "@/lib/academia";
+import Countdown from "./Countdown";
 
 export default function AcademiaPage() {
   const [enviado, setEnviado] = useState(false);
@@ -48,27 +49,21 @@ export default function AcademiaPage() {
 
         {/* HERO */}
         <section className="min-h-[90vh] flex items-center justify-center px-6 py-24 text-center">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-5xl mx-auto">
             <p className="text-[#C9A227] text-sm tracking-[0.35em] font-bold mb-6">
-              101 BARBER ACADEMY
+              101 BARBER ACADEMY • PRIMERA GENERACIÓN 2027
             </p>
 
             <h1 className="text-5xl md:text-7xl font-black leading-tight mb-8">
-              APRENDE EL OFICIO.
+              Nunca es tarde
               <br />
-              <span className="text-[#C9A227]">DOMINA LA TÉCNICA.</span>
-              <br />
-              CONSTRUYE TU FUTURO.
+              <span className="text-[#C9A227]">para comenzar.</span>
             </h1>
 
             <p className="max-w-3xl mx-auto text-[#bdbdbd] text-lg md:text-xl leading-relaxed mb-8">
-              Desde tu primera máquina hasta desarrollar una técnica
-              profesional y aprender cómo convertir la barbería en una
-              oportunidad real.
-            </p>
-
-            <p className="text-sm md:text-base tracking-[0.25em] font-bold mb-10">
-              TÉCNICA • DISCIPLINA • PROFESIÓN
+              No importa tu edad ni de dónde vienes. Yo empecé desde cero
+              después de años trabajando en el campo. Que 2027 sea el año en
+              que aprendas un oficio y empieces a construir tu propio camino.
             </p>
 
             <div className="border border-[#C9A227]/40 bg-[#111] max-w-2xl mx-auto p-6 mb-8">
@@ -78,7 +73,10 @@ export default function AcademiaPage() {
               <p className="text-2xl md:text-3xl font-black mt-2">
                 {MASTERCLASS_DATE.toUpperCase()}
               </p>
+              <p className="text-[#bdbdbd] mt-1">{MASTERCLASS_TIME}</p>
             </div>
+
+            <Countdown />
 
             <a
               href="#registro"
@@ -142,6 +140,37 @@ export default function AcademiaPage() {
             <p className="text-[#C9A227] font-black tracking-widest mt-10">
               APRENDE → PRACTICA → CORRIGE → DOMINA
             </p>
+          </div>
+        </section>
+
+        {/* ES PARA TI */}
+        <section className="px-6 py-24 bg-[#0b0b0b]">
+          <div className="max-w-5xl mx-auto text-center">
+            <p className="text-[#C9A227] text-sm tracking-[0.3em] font-bold">
+              AÑO NUEVO, NUEVO COMIENZO
+            </p>
+
+            <h2 className="text-4xl md:text-5xl font-black mt-4">
+              ¿ES PARA TI?
+            </h2>
+
+            <p className="text-[#bdbdbd] text-lg max-w-2xl mx-auto mt-6">
+              La prosperidad se construye con un oficio, disciplina y
+              constancia. Esta clase es tu primer paso.
+            </p>
+
+            <div className="grid md:grid-cols-3 gap-6 mt-12 text-left">
+              {[
+                ["Empiezas desde cero", "Nunca has usado una máquina y quieres aprender correctamente desde las bases."],
+                ["Buscas otro camino", "Quieres aprender una habilidad que te abra nuevas oportunidades."],
+                ["Ya cortas cabello", "Quieres mejorar tu técnica y lograr resultados más consistentes."],
+              ].map(([title, text]) => (
+                <div key={title} className="border border-white/10 bg-black p-6">
+                  <h3 className="font-black text-lg text-[#C9A227]">{title}</h3>
+                  <p className="text-[#a3a3a3] mt-3 leading-relaxed">{text}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -255,7 +284,7 @@ export default function AcademiaPage() {
 
             <div className="text-center mt-10">
               <p className="font-black text-xl">
-                {MASTERCLASS_DATE.toUpperCase()} • EN VIVO
+                {MASTERCLASS_DATE.toUpperCase()} • 4:00 P.M. CALIFORNIA
               </p>
 
               <a
@@ -691,7 +720,7 @@ export default function AcademiaPage() {
                 ],
                 [
                   "¿La Masterclass tiene costo?",
-                  `No. La Masterclass del ${MASTERCLASS_DATE} es gratuita.`,
+                  `No. La Masterclass del ${MASTERCLASS_DATE} a las ${MASTERCLASS_TIME} es gratuita.`,
                 ],
                 [
                   "¿La Masterclass será presencial?",
@@ -753,7 +782,7 @@ export default function AcademiaPage() {
                 </h3>
 
                 <p className="text-[#a3a3a3] mt-2">
-                  {MASTERCLASS_DATE} • En vivo
+                  En vivo el {MASTERCLASS_DATE} • {MASTERCLASS_TIME}
                 </p>
               </div>
 
@@ -915,7 +944,7 @@ export default function AcademiaPage() {
                   </p>
 
                   <p className="font-bold mt-4">
-                    {MASTERCLASS_DATE.toUpperCase()} • EN VIVO
+                    {MASTERCLASS_DATE.toUpperCase()} • 4:00 P.M. CALIFORNIA
                   </p>
                 </div>
               )}

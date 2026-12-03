@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const navLinks = [
   { href: "/sobre-mi", label: "Sobre Mí" },
   { href: "/academia", label: "Academia" },
+  { href: "/tienda", label: "Tienda" },
   { href: "/libros", label: "Libros" },
   { href: "/conferencias", label: "Conferencias" },
   { href: "/blog", label: "Blog" },
@@ -44,7 +45,7 @@ export default function Header() {
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -61,7 +62,7 @@ export default function Header() {
           </nav>
 
           {/* CTA + Language */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden xl:flex items-center gap-4">
             <Link
               href="/en"
               className="text-xs text-[#6b7280] hover:text-[#C9A227] transition-colors font-medium"
@@ -79,7 +80,7 @@ export default function Header() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden p-2 text-[#a3a3a3] hover:text-white"
+            className="xl:hidden p-2 text-[#a3a3a3] hover:text-white"
             aria-label="Toggle menu"
           >
             {menuOpen ? (
@@ -96,7 +97,7 @@ export default function Header() {
 
         {/* Mobile menu */}
         {menuOpen && (
-          <div className="lg:hidden border-t border-[#2a2a2a] bg-[#080808]/98 backdrop-blur-md">
+          <div className="xl:hidden border-t border-[#2a2a2a] bg-[#080808]/98 backdrop-blur-md">
             <nav className="py-4 flex flex-col gap-1">
               {navLinks.map((link) => (
                 <Link
