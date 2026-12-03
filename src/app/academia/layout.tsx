@@ -3,7 +3,7 @@ import { MASTERCLASS_DATE } from "@/lib/academia";
 
 export const metadata: Metadata = {
   title: "101 Barber Academy — Masterclass Gratuita",
-  description: `Aprende barbería desde cero o perfecciona tu técnica. Masterclass gratuita en vivo el ${MASTERCLASS_DATE} con Jesus López.`,
+  description: `Nunca es tarde para comenzar. Masterclass gratuita en vivo el ${MASTERCLASS_DATE} con Jesus López.`,
   openGraph: {
     title: "101 Barber Academy — Masterclass Gratuita",
     description: `Masterclass gratuita en vivo el ${MASTERCLASS_DATE}. Aprende el oficio, domina la técnica, construye tu futuro.`,

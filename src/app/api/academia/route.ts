@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { MASTERCLASS_DATE } from "@/lib/academia";
+import { MASTERCLASS_DATE, MASTERCLASS_TIME } from "@/lib/academia";
 
 function escapeHtml(value: string): string {
   return value
@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
 
               <p>
                 <strong>Masterclass:</strong><br/>
-                ${MASTERCLASS_DATE}
+                ${MASTERCLASS_DATE} • ${MASTERCLASS_TIME}
               </p>
 
               <p>
@@ -221,7 +221,7 @@ export async function POST(req: NextRequest) {
           </p>
 
           <p style="color:#d4d4d4;margin:8px 0 0;">
-            EN VIVO
+            EN VIVO • ${MASTERCLASS_TIME}
           </p>
         </div>
 
