@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -153,30 +154,22 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Hero image placeholder */}
-              <div className="relative">
-                <div className="relative w-full aspect-[4/5] max-w-md mx-auto">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#C9A227]/20 to-transparent border border-[#C9A227]/20" />
-                  <div className="absolute inset-0 rounded-2xl bg-[#111] flex flex-col items-center justify-center gap-4">
-                    <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#C9A227] to-[#9A7A1A] flex items-center justify-center text-3xl font-bold text-black">
-                      JL
-                    </div>
-                    <p className="text-[#6b7280] text-sm text-center px-8">
-                      📸 Agrega tu foto profesional aquí
-                    </p>
-                    <p className="text-xs text-[#2a2a2a] text-center px-8">
-                      Reemplaza con: public/jesus-lopez.jpg
-                    </p>
-                  </div>
-                  {/* Decorative elements */}
-                  <div className="absolute -bottom-4 -right-4 w-24 h-24 rounded-xl bg-[#C9A227]/10 border border-[#C9A227]/20 flex items-center justify-center">
-                    <span className="text-2xl">📖</span>
-                  </div>
-                  <div className="absolute -top-4 -left-4 w-20 h-20 rounded-xl bg-[#1a1a1a] border border-[#2a2a2a] flex items-center justify-center">
-                    <span className="text-xl">✊</span>
-                  </div>
-                </div>
-              </div>
+              {/* Foto principal */}
+              <figure className="w-full max-w-md mx-auto">
+                <Image
+                  src="/sobre-mi/retrato.jpg"
+                  alt="Jesús López sonriendo dentro de su barbería móvil"
+                  width={1280}
+                  height={1600}
+                  sizes="(min-width: 480px) 448px, 100vw"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="w-full h-auto rounded-2xl border border-[#C9A227]/30"
+                />
+                <figcaption className="mt-3 text-center text-sm text-[#a3a3a3]">
+                  Jesús López en su barbería móvil
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>

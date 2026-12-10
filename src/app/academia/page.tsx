@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { MASTERCLASS_DATE, MASTERCLASS_TIME } from "@/lib/academia";
@@ -25,6 +26,12 @@ export default function AcademiaPage() {
         method: "POST",
         body: formData,
       });
+
+      if (response.status === 400) {
+        const data = await response.json();
+        setError(data.error);
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("No se pudo enviar el registro");
@@ -188,6 +195,20 @@ export default function AcademiaPage() {
             <h3 className="text-xl md:text-2xl font-bold text-[#C9A227] mt-4">
               DE EMPEZAR DESDE CERO A CONSTRUIR MI PROPIO CAMINO
             </h3>
+
+            <figure className="mt-8 max-w-sm">
+              <Image
+                src="/sobre-mi/camino.jpg"
+                alt="Jesús López junto a la puerta de la 101 Mobile Barber Shop"
+                width={1149}
+                height={1436}
+                sizes="(min-width: 440px) 384px, 100vw"
+                className="w-full h-auto rounded-2xl border border-[#2a2a2a]"
+              />
+              <figcaption className="mt-3 text-sm text-[#a3a3a3]">
+                Jesús López en la puerta de la 101 Mobile Barber Shop
+              </figcaption>
+            </figure>
 
             <div className="mt-8 space-y-5 text-[#bdbdbd] text-lg leading-relaxed">
               <p>

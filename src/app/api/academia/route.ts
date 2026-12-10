@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const body = {
       nombre: formData.get("nombre")?.toString() || "",
       telefono: formData.get("telefono")?.toString() || "",
-      email: formData.get("email")?.toString() || "",
+      email: formData.get("email")?.toString().trim() || "",
       ciudad: formData.get("ciudad")?.toString() || "",
       nivel: formData.get("nivel")?.toString() || "",
       objetivo: formData.get("objetivo")?.toString() || "",
@@ -30,6 +30,13 @@ export async function POST(req: NextRequest) {
     if (!nombre || !telefono || !email || !ciudad || !nivel) {
       return NextResponse.json(
         { error: "Campos requeridos faltantes" },
+        { status: 400 }
+      );
+    }
+
+    if (!/^[^\s@,;]+@[^\s@,;]+\.[a-z]{2,}$/i.test(email)) {
+      return NextResponse.json(
+        { error: "Revisa tu correo: debe verse como nombre@gmail.com" },
         { status: 400 }
       );
     }
